@@ -1,0 +1,1 @@
+*/5 * * * * cd /app && echo "[CRON] Starting task-sheduler at $(date)" >> /var/log/cron/task-sheduler.log 2>&1 && ./task-sheduler >> /var/log/cron/task-sheduler.log 2>&1 && echo "[CRON] Finished task-sheduler at $(date)" >> /var/log/cron/task-sheduler.log 2>&1

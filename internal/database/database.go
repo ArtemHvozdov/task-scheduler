@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/ArtemHvozdov/task-scheduler/internal/models"
+	_ "github.com/mattn/go-sqlite3" // SQLite driver
 )
 
 var db *sql.DB
@@ -63,4 +64,24 @@ func GetAllActiveGames() ([]models.Game, error) {
 	}
 
 	return games, nil
+}
+
+func HasSummaryBeenSent(gameID, taskID int) (bool, error) {
+    query := `
+        SELECT EXISTS(
+            SELECT 1 
+            FROM summary_notifications 
+            WHERE game_id = ? 
+                AND task_id = ?
+                AND summary_sent = 1
+        )
+    `
+    
+    var exists bool
+    err := db.QueryRow(query, gameID, taskID).Scan(&exists)
+    if err != nil {
+        return false, fmt.Errorf("failed to check if summary was sent: %w", err)
+    }
+    
+    return exists, nil
 }
